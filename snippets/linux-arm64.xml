@@ -17,6 +17,9 @@
   <extend-project name="platform/prebuilts/clang-tools" revision="refs/tags/android-17.0.0_r2" />
   <!-- This repository also defines the LLVM modules and Android target runtimes. -->
   <extend-project name="platform/prebuilts/clang/host/linux-x86" revision="refs/tags/android-17.0.0_r2" />
+  <!-- Android 17 r2 moves the javap module from JDK 21 to JDK 25 and adds its ARM64 variant. -->
+  <extend-project name="platform/prebuilts/jdk/jdk21" revision="refs/tags/android-17.0.0_r2" />
+  <extend-project name="platform/prebuilts/jdk/jdk25" revision="refs/tags/android-17.0.0_r2" />
 
   <extend-project name="LineageOS/android_bionic" revision="c211d51b16cbe683a39bca8c1ba20218bb452725" upstream="refs/changes/49/513149/1" />
   <extend-project name="LineageOS/android_prebuilts_extract-tools" revision="b70a409b86e79cf1ac4b3dc54ab5da318dfe419d" upstream="refs/changes/64/513164/1" />
