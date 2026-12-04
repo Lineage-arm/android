@@ -13,6 +13,7 @@
   <!-- This revision has Rust 1.93.1 and the ARM64 stdlib module used by Soong. -->
   <project path="prebuilts/rust-toolchain/linux-arm64" name="platform/prebuilts/rust-toolchain/linux-arm64" groups="pdk" clone-depth="1" remote="aosp" revision="c4fdc566583e84613d7c3ce16fc8bd5c439f27ec" />
 
+  <extend-project name="platform/frameworks/libs/binary_translation" revision="refs/tags/android-17.0.0_r2" />
   <extend-project name="platform/prebuilts/build-tools" revision="refs/tags/android-17.0.0_r2" />
   <extend-project name="platform/prebuilts/clang-tools" revision="refs/tags/android-17.0.0_r2" />
   <!-- This repository also defines the LLVM modules and Android target runtimes. -->
