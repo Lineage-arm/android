@@ -32,7 +32,9 @@
   <project path="build/blueprint" name="Lineage-arm/android_build_blueprint" groups="pdk,tradefed" revision="refs/heads/lineage-24.0-arm64" />
   <project path="build/pesto" name="platform/build/pesto" groups="pdk" remote="aosp" />
   <project path="build/release" name="platform/build/release" groups="pdk,tradefed,sysui-studio" remote="aosp" />
-  <project path="build/soong" name="Lineage-arm/android_build_soong" groups="pdk,tradefed,sysui-studio" revision="refs/heads/lineage-24.0-arm64" />
+  <project path="build/soong" name="Lineage-arm/android_build_soong" groups="pdk,tradefed,sysui-studio" revision="refs/heads/lineage-24.0-arm64">
+    <linkfile src="scripts/cmake_linux_arm64.bp" dest="prebuilts/cmake/linux-arm64/Android.bp" />
+  </project>
   <project path="art" name="LineageOS/android_art" groups="pdk" />
   <project path="bionic" name="LineageOS/android_bionic" groups="pdk" />
   <project path="bootable/deprecated-ota" name="LineageOS/android_bootable_deprecated-ota" groups="pdk-cw,pdk-arsp-ag-sot,pdk-arsp-common" />
