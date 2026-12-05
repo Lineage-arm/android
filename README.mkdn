@@ -6,10 +6,10 @@ Getting started
 
 To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
 
-Initialize the LineageOS 24.0 source tree on a Linux ARM64 host.
+Initialize the LineageOS 24.0 source tree on a Linux ARM64 host. The partial clone preserves build repository history and downloads file contents as needed.
 
 ```
-repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 --depth=1 --git-lfs --no-clone-bundle
+repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 --partial-clone --git-lfs --no-clone-bundle
 repo sync -c
 ```
 
@@ -17,7 +17,7 @@ To build for the Realme GT7 Pro (`pista`), initialize with the device manifest. 
 
 ```
 git lfs install
-repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 -m pista.xml --depth=1 --git-lfs --no-clone-bundle
+repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 -m pista.xml --partial-clone --git-lfs --no-clone-bundle
 repo sync -c
 source build/envsetup.sh
 export THINLTO_USE_MLGO=false
