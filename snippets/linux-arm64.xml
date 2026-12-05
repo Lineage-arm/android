@@ -7,7 +7,10 @@
   <remove-project name="platform/prebuilts/rust-toolchain/darwin" />
   <remove-project name="LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r416183b" />
 
-  <project path="prebuilts/clang/host/linux-arm64" name="platform/prebuilts/clang/host/linux-arm64" groups="pdk" clone-depth="1" remote="aosp" revision="refs/tags/android-17.0.0_r2" />
+  <project path="prebuilts/clang/host/linux-arm64" name="platform/prebuilts/clang/host/linux-arm64" groups="pdk" clone-depth="1" remote="aosp" revision="refs/tags/android-17.0.0_r2">
+    <!-- Bionic's kernel header tools load the Python bindings and libclang here. -->
+    <linkfile src="clang-r596125" dest="prebuilts/clang/host/linux-arm64/clang-stable" />
+  </project>
   <project path="prebuilts/cmake/linux-arm64" name="platform/prebuilts/cmake/linux-arm64" groups="pdk" clone-depth="1" remote="aosp" revision="5dee08b343f84461df7bb7e00f3350b67af4cab0" upstream="refs/heads/mirror-goog-llvm-r596125-release" />
   <project path="prebuilts/go/linux-arm64" name="platform/prebuilts/go/linux-arm64" groups="linux,pdk,tradefed" clone-depth="1" remote="aosp" revision="85088d1ab9a678cc8531f9cc05de9fa802f91c58" />
   <!-- This revision has Rust 1.93.1 and the ARM64 stdlib module used by Soong. -->
