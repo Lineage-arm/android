@@ -13,9 +13,10 @@ repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 --
 repo sync -c
 ```
 
-To build for the Realme GT7 Pro (`pista`), initialize with the device manifest. Install the distribution's ARM64 `lz4`, `pahole`, and development packages for libelf and OpenSSL for the kernel build.
+To build for the Realme GT7 Pro (`pista`), initialize with the device manifest. Git LFS is required for the vendor firmware and blobs. Install the distribution's ARM64 `lz4`, `pahole`, and development packages for libelf and OpenSSL for the kernel build.
 
 ```
+git lfs install
 repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 -m pista.xml --depth=1 --git-lfs --no-clone-bundle
 repo sync -c
 source build/envsetup.sh
