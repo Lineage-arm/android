@@ -24,7 +24,7 @@ lunch lineage_pista cp2a userdebug
 m bacon
 ```
 
-On hosts with limited RAM, set `SOONG_INCREMENTAL_ANALYSIS=false` and adjust `GOMEMLIMIT` before starting the build. The limit is a soft target for Soong's Go runtime.
+On hosts with limited RAM, set `SOONG_INCREMENTAL_ANALYSIS=false` to skip the incremental analysis cache. Set `GOMAXPROCS` to limit Go parallelism during analysis and `GOMEMLIMIT` to set a soft memory target for the Soong runtime. With zram enabled, a disk swapfile at a lower priority can provide capacity when zram fills.
 
 Please see the [LineageOS Wiki](https://wiki.lineageos.org/) for building instructions, by device.
 
