@@ -6,14 +6,15 @@ Getting started
 
 To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
 
-Initialize the LineageOS 24.0 source tree on a Linux ARM64 host. The partial clone preserves build repository history and downloads file contents as needed.
+Initialize the LineageOS 24.0 source tree on a Linux ARM64 host. The partial clone preserves build repository history and downloads file contents as needed. Git LFS downloads the WebView APKs and vendor firmware and blobs.
 
 ```
+git lfs install
 repo init -u https://github.com/Lineage-arm/android.git -b lineage-24.0-arm64 --partial-clone --git-lfs --no-clone-bundle
 repo sync -c
 ```
 
-To build for the Realme GT7 Pro (`pista`), initialize with the device manifest. Git LFS is required for the vendor firmware and blobs. Install the distribution's ARM64 `lz4`, `pahole`, and development packages for libelf and OpenSSL for the kernel build.
+To build for the Realme GT7 Pro (`pista`), initialize with the device manifest. Install the distribution's ARM64 `lz4`, `pahole`, and development packages for libelf and OpenSSL for the kernel build.
 
 ```
 git lfs install
@@ -23,6 +24,12 @@ source build/envsetup.sh
 export THINLTO_USE_MLGO=false
 lunch lineage_pista cp2a userdebug
 m bacon
+```
+
+If you synced `pista` before installing Git LFS, fetch the large files for the existing checkouts after running `git lfs install`.
+
+```
+repo forall external/chromium-webview/prebuilt/arm external/chromium-webview/prebuilt/arm64 vendor/realme/pista -c 'git lfs pull "$REPO_REMOTE"'
 ```
 
 On hosts with limited RAM, set `SOONG_INCREMENTAL_ANALYSIS=false` to skip the incremental analysis cache. Set `GOMAXPROCS` to limit Go parallelism during analysis and `GOMEMLIMIT` to set a soft memory target for the Soong runtime. With zram enabled, a disk swapfile at a lower priority can provide capacity when zram fills.
