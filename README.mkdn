@@ -34,7 +34,7 @@ repo forall external/chromium-webview/prebuilt/arm external/chromium-webview/pre
 
 On hosts with limited RAM, set `SOONG_INCREMENTAL_ANALYSIS=false` to skip the incremental analysis cache. Set `GOMAXPROCS` to limit Go parallelism during analysis and `GOMEMLIMIT` to set a soft memory target for the Soong runtime. With zram enabled, a disk swapfile at a lower priority can provide capacity when zram fills.
 
-The following settings completed Soong analysis for `pista` on a host with 15 GiB of RAM, 16 GiB of zram, and a 24 GiB disk swapfile.
+The following settings completed a `pista` OTA build on a Linux ARM64 host with 15 GiB of RAM, 16 GiB of zram, and a 24 GiB disk swapfile.
 
 ```
 SOONG_INCREMENTAL_ANALYSIS=false GOMAXPROCS=4 GOMEMLIMIT=10GiB m -j4 bacon
